@@ -1,0 +1,5 @@
+mt5:
+  login: 12345678
+  password: "YOUR_PASSWORD_HERE"
+  server: "YOUR_BROKER_SERVER_HERE"
+  path: "C:\\Program Files\\MetaTrader 5\\terminal64.exe"

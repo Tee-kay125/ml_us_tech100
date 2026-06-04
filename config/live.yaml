@@ -1,0 +1,81 @@
+live:
+  enabled: true
+  dry_run: false
+
+  magic_number: 26060205
+  comment: M5_LOCKED_V2_B
+
+  model:
+    model_name: lightgbm_m5_locked_v1_path_1h_live
+    label_column: label_path_1h
+    model_path: data/models/live_m5_locked_v1_path_1h.joblib
+
+  signal:
+    buy_probability_threshold: 0.65
+    sell_probability_threshold: 0.65
+    max_unclear_probability: 0.5
+
+    weak_quality_context_filter:
+      enabled: true
+      weak_quality_ceiling: 0.67
+      min_context_edge: -10.0
+
+    good_hours_only: true
+    good_hours_utc: [8, 9, 13, 15, 16, 18, 19, 20]
+
+  loop:
+    seconds: 5
+    candle_refresh_seconds: 10
+    main_decision_timeframe: M5
+    stale_data_max_minutes: 20
+
+  execution:
+    allow_buy: true
+    allow_sell: true
+    max_spread_points: 500
+    deviation_points: 50
+
+    use_fixed_risk: true
+    fixed_risk_usd: 15.0
+    fallback_volume: 0.1
+
+    cooldown_after_trade_minutes: 30
+    use_m1_m5_entry_refinement: false
+
+  stops:
+    stop_loss_atr_multiplier: 3.0
+    take_profit_atr_multiplier: 4.5
+
+  risk:
+    max_open_trades: 1
+    daily_loss_limit_usd: 30.0
+    weekly_loss_limit_usd: 60.0
+    max_drawdown_stop_percent: 40.0
+
+  calendar_protection:
+    monday_block_new_trades_before_utc_hour: 1
+    friday_block_new_trades_after_utc_hour: 20
+    friday_close_all_trades_utc_hour: 21
+
+  events:
+    use_manual_economic_calendar: true
+    economic_calendar_path: data/raw/events/economic_calendar.csv
+    use_manual_news_filter: true
+    news_events_path: data/raw/events/news_events.csv
+
+  position_management:
+    enabled: true
+
+    near_tp_enabled: true
+    near_tp_ratio: 0.90
+
+    max_holding_minutes_enabled: true
+    max_holding_minutes: 60
+
+    break_even_enabled: true
+    break_even_trigger_tp_ratio: 0.55
+    break_even_plus_r_ratio: 0.10
+
+    trailing_enabled: true
+    trailing_trigger_tp_ratio: 0.55
+    trailing_distance_tp_ratio: 0.20

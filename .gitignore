@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Secrets / private configs
+config/mt5.yaml
+*.env
+.env
+
+# Runtime logs and live account data
+logs/
+data/live/
+data/reports/
+
+# Local caches
+.ipynb_checkpoints/
+.cache/
+
+# Large/private model/data files - keep local unless intentionally released
+data/raw/
+data/processed/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

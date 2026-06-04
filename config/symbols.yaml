@@ -1,0 +1,46 @@
+# Exact Deriv MT5 symbols confirmed from MT5 Market Watch / screenshot where visible.
+# USD Basket is kept as optional because it was not visible in the latest screenshot.
+
+main_symbol:
+  name: "US Tech 100"
+  safe_name: "US_Tech_100"
+  required: true
+  timeframes:
+    - M1
+    - M5
+    - M15
+    - H1
+    - H4
+
+confirmation_symbols:
+  us500:
+    name: "US SP 500"
+    safe_name: "US_SP_500"
+    required: true
+    timeframes:
+      - M15
+      - H1
+
+  wall_street_30:
+    name: "Wall Street 30"
+    safe_name: "Wall_Street_30"
+    required: true
+    timeframes:
+      - M15
+      - H1
+
+  vix:
+    name: "VIXUSD"
+    safe_name: "VIXUSD"
+    required: true
+    timeframes:
+      - M15
+      - H1
+
+  usd_basket:
+    name: "USD Basket"
+    safe_name: "USD_Basket"
+    required: false
+    timeframes:
+      - M15
+      - H1
