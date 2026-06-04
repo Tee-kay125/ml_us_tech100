@@ -1,0 +1,13 @@
+pandas
+numpy
+pyyaml
+scikit-learn
+lightgbm
+matplotlib
+plotly
+jinja2
+MetaTrader5
+ta
+joblib
+pyarrow
+scipy
